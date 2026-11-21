@@ -5,17 +5,19 @@ import { UserModule } from './user/user.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { user } from './user/user.entity';
 import { PostModule } from './post/post.module';
+import { Post } from './post/post.entity';
+
 
 @Module({
   imports: [UserModule,
     TypeOrmModule.forRoot({
       type: 'mysql',
-      host: 'localhost',
-      port: 3306,
-      username: 'root',
-      password: '',
-      database: 'nest_practice_4',
-      entities: [user],
+      host: 'mysql-nest-jatinvasantchaudhari-d285.e.aivencloud.com',
+      port: 17547,
+      username: 'avnadmin',
+      password: 'AVNS_dFRCv4FPbTReWt0xuqc',
+      database: 'defaultdb',
+      entities: [user, Post],
       synchronize: true,
     }),
     PostModule,
