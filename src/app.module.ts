@@ -2,24 +2,25 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
+import { PostModule } from './post/post.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { user } from './user/user.entity';
-import { PostModule } from './post/post.module';
 import { Post } from './post/post.entity';
 
-
 @Module({
-  imports: [UserModule,
+  imports: [
     TypeOrmModule.forRoot({
       type: 'mysql',
-      host: 'mysql-nest-jatinvasantchaudhari-d285.e.aivencloud.com',
-      port: 17547,
-      username: 'avnadmin',
-      password: 'AVNS_dFRCv4FPbTReWt0xuqc',
-      database: 'defaultdb',
+      host: process.env.DB_HOST || 'localhost',
+      port: Number(process.env.DB_PORT) || 3306,
+      username: process.env.DB_USERNAME || 'root',
+      password: process.env.DB_PASSWORD || '',
+      database: process.env.DB_NAME || 'nest_practice_4',
       entities: [user, Post],
-      synchronize: true,
+      synchronize: true, // Set to false in production if using migrations
+      ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
     }),
+    UserModule,
     PostModule,
   ],
   controllers: [AppController],
